@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing URL Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔎 Phishing URL Analyzer</h1>
+
+        <p>Analyze suspicious URLs before visiting them.</p>
+
+        <input
+            type="text"
+            id="urlInput"
+            placeholder="Enter a website URL"
+        >
+
+        <button onclick="analyzeURL()">
+            Analyze URL
+        </button>
+
+       <div class="result-card">
+
+    <h3>Analysis Report</h3>
+
+    <div class="risk-section">
+        
+        <span>Pattern Signal Level</span>
+
+        <span id="risk-level">Not analyzed</span><br>
+    </div>
+
+    <div class="risk-meter">
+        <div id="risk-bar"></div>
+    </div>
+
+    <p id="result">
+        Your analysis will appear here.
+    </p>
+
+    <div id="warning-list"></div>
+    <div id="analysis-breakdown"></div>
+
+</div>
+
+
+        
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

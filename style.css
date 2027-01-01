@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #090914;
+    color: #ffffff;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 580px;
+    padding: 45px 40px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #211044,
+        #17102c,
+        #260d45
+    );
+
+    border: 1px solid #7628d9;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 30px rgba(118, 40, 217, 0.2),
+        0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* Heading */
+
+h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(183, 122, 255, 0.3);
+}
+
+/* Description */
+
+p {
+    color: #c8b9df;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+/* URL input */
+
+input {
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 20px;
+
+    background: #100b20;
+    color: #ffffff;
+
+    border: 1px solid #59318a;
+    border-radius: 11px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: #9687ad;
+}
+
+input:focus {
+    border-color: #b77aff;
+    box-shadow: 0 0 12px rgba(183, 122, 255, 0.25);
+}
+
+/* Analyze button */
+
+button {
+    width: 100%;
+    padding: 16px;
+
+    background: linear-gradient(
+        100deg,
+        #7628d9,
+        #a34de8
+    );
+
+    color: white;
+    border: none;
+    border-radius: 11px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 22px rgba(163, 77, 232, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Result area */
+
+#result {
+    margin-top: 28px;
+    padding: 15px;
+
+    color: #e2d5f5;
+    font-size: 17px;
+
+    background: rgba(9, 9, 20, 0.45);
+    border: 1px solid rgba(183, 122, 255, 0.25);
+    border-radius: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+/* Analysis report section */
+
+.result-card {
+    margin-top: 30px;
+    padding: 22px;
+    background: rgba(9, 9, 20, 0.55);
+    border: 1px solid #59318a;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.result-card h3 {
+    text-align: center;
+    color: #c69aff;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* Overall analysis result */
+
+#result {
+    margin: 0 0 15px;
+    padding: 14px;
+    background: #211638;
+    border: 1px solid #59318a;
+    border-radius: 9px;
+    color: #e2d5f5;
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Individual warning cards */
+
+#warning-list p {
+    margin-top: 10px;
+    padding: 13px;
+
+    background: rgba(118, 40, 217, 0.12);
+    border: 1px solid rgba(183, 122, 255, 0.35);
+    border-left: 4px solid #b77aff;
+
+    border-radius: 8px;
+    color: #e7d9ff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+/* Risk indicator layout */
+
+.risk-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.risk-section span:first-child {
+    color: #c8b9df;
+    font-size: 14px;
+}
+
+#risk-level {
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 20px;
+    background: #30204b;
+    border: 1px solid #9256d8;
+    color: #d7b8ff;
+    font-weight: 600;
+}
+
+/* Risk meter */
+
+.risk-meter {
+    width: 100%;
+    height: 9px;
+    background: #100b20;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+#risk-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #7628d9,
+        #b77aff,
+        #e0b5ff
+    );
+
+    box-shadow: 0 0 12px rgba(183, 122, 255, 0.7);
+
+    transition:
+        width 1s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.4s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+#risk-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+    );
+
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    to {
+        left: 150%;
+    }
+}
+/* Analysis Breakdown */
+#analysis-breakdown {
+    margin-top: 18px;
+}
+
+#analysis-breakdown p {
+    margin-top: 10px;
+    padding: 14px;
+
+    background: rgba(183, 122, 255, 0.10);
+    border: 1px solid rgba(183, 122, 255, 0.35);
+    border-left: 4px solid #b77aff;
+
+    border-radius: 9px;
+    color: #e7d9ff;
+    font-size: 14px;
+    line-height: 1.6;
+}
